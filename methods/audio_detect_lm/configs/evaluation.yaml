@@ -1,0 +1,37 @@
+run_name: speech_deepfake_evaluation
+output_dir: "<OUTPUT_ROOT>"
+seed: 42
+device: cuda
+batch_size: 1
+data_fraction: 1.0
+balance_classes: true
+
+datasets:
+  - name: <DATASET_NAME>
+    protocol_csv: "<DATA_ROOT>/<PROTOCOL_FILE>"
+    paradigm: "<DATASET_PARADIGM>"
+    language: en
+    sample_strategy:
+      strata: [attack_id]
+
+probes:
+  - name: soda-135m
+    model_path: "<MODEL_ROOT>/<AUDIO_LM_CHECKPOINT>"
+    mimi_id: kyutai/mimi
+    dtype: float32
+
+methods:
+  zero_shot: []
+  audio_specific:
+    - name: codebook_curvature
+      fn: fast_detect_analytic
+    - name: flat_curvature
+      fn: flat_curvature
+  supervised: []
+
+metrics:
+  primary: [eer, auroc]
+
+cache:
+  dir: "<OUTPUT_ROOT>/cache"
+  reuse: true

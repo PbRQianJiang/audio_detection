@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audio_detect_lm"
+version = "0.1.0"
+description = "Speech deepfake detection with frozen audio models"
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = [
+    "torch>=2.2",
+    "torchaudio>=2.2",
+    "transformers>=4.40",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "scikit-learn>=1.3",
+    "librosa>=0.10",
+    "soundfile>=0.12",
+    "omegaconf>=2.3",
+    "pytorch-lightning>=2.2",
+    "pyeer>=0.5",
+    "pyarrow>=14.0",
+    "tqdm>=4.66",
+    "matplotlib>=3.7",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "mypy>=1.8", "ruff>=0.4"]
+
+[tool.setuptools]
+packages = [
+    "audio_detect_lm",
+    "audio_detect_lm.data",
+    "audio_detect_lm.probes",
+    "audio_detect_lm.scoring",
+    "audio_detect_lm.eval",
+    "audio_detect_lm.runners",
+    "audio_detect_lm.tests",
+]
+
+[tool.setuptools.package-dir]
+"audio_detect_lm" = "."
+"audio_detect_lm.data" = "data"
+"audio_detect_lm.probes" = "probes"
+"audio_detect_lm.scoring" = "scoring"
+"audio_detect_lm.eval" = "eval"
+"audio_detect_lm.runners" = "runners"
+"audio_detect_lm.tests" = "tests"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = false
+ignore_missing_imports = true
